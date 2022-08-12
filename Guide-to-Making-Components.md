@@ -10,7 +10,7 @@ Creating a component requires the following steps:
 * [Adding A Controller Method](#Adding-A-Controller-Method)
 * [Creating A Public Javascript File](#Creating-A-Public-Javascript-File)
 
-After completing all these steps, you can access your new component for testing by going to localhost:3000/load/YOUR_COMPONENT_NAME
+After completing all these steps, you can access your new component for testing by going to `localhost:3000/load/YOUR_COMPONENT_NAME`
 
 # Creating A View
 Each component utilizes its own handlebars template. Component templates are stored in the **/views/components folder**. When creating a new component, create a new handlebars file in the components folder with the component's name.
