@@ -1,6 +1,12 @@
 # Changelog
 * ## **08/12/2022**
     * Created page
+* ## **08/13/2022**
+    * Updated workflow for creating components:
+        * No longer need to write a script tag in component templates. [See Creating A View](#Creating-A-View)
+        * renderData now must include componentname, axios, and script properties. [See Adding A Controller Method](#Adding-A-Controller-Method)
+    * Pending items:
+        * Set guidelines for clientside component script files to prevent overlapping function/variable names
 # Introduction
 This page details the workflow for creating new components for KittyLitty. Note that this is subject to change as the framework evolves to meet our requirements. Please check the changelog for updates.
 # Overview
@@ -17,12 +23,6 @@ Each component utilizes its own handlebars template. Component templates are sto
 
 This handlebars template will dictate the HTML elements of your component whenever it gets loaded in. This file will contain any HTML elements you need for your component.
 
-You will also have to import any javascript your component uses in a script tag at the top of your handlebars template with the following format:
-```
-<script src="/public/js/components/YOUR_COMPONENT_NAME.js"></script>
-```
-This javascript file will contain your component's logic and any other javascript functions it might need.
-
 # Adding A Route
 To make your component insertable, you must create a new route in the **/routes/component.routes.js** file. All routes will use the following format:
 ```
@@ -37,7 +37,10 @@ To render your handlebars template, you must create a new method in the **/contr
 ```
 loadYOUR_COMPONENT_NAME(req, res, next) {
     var renderData = {};
-    renderData.layout = "component";
+    renderData.layout = "component";//sets the layout to be used, don't worry about this one
+    renderData.axios = req.query.axios;//used to differentiate between axios calls and direct routes, don't worry about this one
+    renderData.componentname = "YOUR_COMPONENT_NAME";
+    renderData.script = true;//if your component has client-side logic, set this flag to true, otherwise set it to false
     res.render("components/YOUR_COMPONENT_NAME", renderData);
 },
 ```
