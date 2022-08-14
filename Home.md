@@ -1,4 +1,4 @@
-d# Getting Starte
+# Getting Started
 ## Setup
 Before getting started you'll need the following:
 * [Visual Studio Code](https://code.visualstudio.com/)
