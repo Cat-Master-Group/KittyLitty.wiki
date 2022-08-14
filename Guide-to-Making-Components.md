@@ -45,16 +45,15 @@ To handle your component's client-side logic, you'll need to create a new javasc
 
 Listeners and other scripts that need to be run when your component is loaded can be placed at the top of the file. Listeners that rely on the document will not work properly.
 
-If functions need to be defined, they must be defined using a namespace. The namespace must be added to the global appComponents object that stores namespaces so that they can be accessed by the main page's javascript code.
-
-
-Before writing the namespace, you must check to see if appComponents has been defined using the following code placed at the top of the file:
+While locally scoped variables and functions are fine, creating globally scoped objects requires more work to prevent overlapping names.
+## Making Global Scoped Functions or Variables
+To define functions on a global scope, you must put them in a namespace so that there isn't any function overlap. The namespace then has to be stored in a global object called appComponents. Before the namespace is defined, you must check if appComponents is defined and initialize it like so:
 ```
 if (typeof globalThis.appComponents === "undefined") {
     globalThis.appComponents = {};
 }
 ```
-Afterward, you will check to see if your namespace has already been stored in appComponents and define it if it hasn't been stored already. Below is the format for doing this:
+Afterward, you have to check and see if your namespace has already been stored in appComponents and define it if it hasn't been stored there already. Below is the format for doing this:
 ```
 if (typeof globalThis.appComponents.YOUR_COMPONENT_NAME === "undefined") {
     globalThis.appComponents.YOUR_COMPONENT_NAME = {
@@ -64,11 +63,12 @@ if (typeof globalThis.appComponents.YOUR_COMPONENT_NAME === "undefined") {
     }
 }
 ```
-To use these functions you'll need to access them using the appComponents object like so:
+To access these functions from inside the namespace you'll need to invoke them through the namespace inside the appComponents object like so:
 ```
 appComponents.YOUR_COMPONENT_NAME.YOUR_FUNCTION_NAME();
 ```
-## Example
+You may want to import your functions to local variables to abbreviate this.
+### Namespace Example
 ```
 if (typeof globalThis.appComponents === "undefined") {
     globalThis.appComponents = {};
