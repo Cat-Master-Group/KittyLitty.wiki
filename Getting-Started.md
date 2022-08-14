@@ -13,7 +13,7 @@ Afterward, clone the repo using `git clone https://github.com/Cat-Master-Group/K
 # Running The Project
 Before running the project, you'll need to startup MongoDB. The project assumes that the database is being run on the same machine on port 27017.
 
-Listed below are the scripts that can be used to start the app:
+Listed below are the scripts that can be used to start the app using your package manager:
 * `start` - starts the app in its prod configuration
 * `start-dev` - starts the app in its dev configuration using nodemon
 * `start-dev-no-login` - starts the app in its dev configuration using nodemon without user authentication
