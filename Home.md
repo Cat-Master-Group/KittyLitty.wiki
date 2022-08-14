@@ -19,7 +19,7 @@ Listed below are the scripts that can be used to start the app using your packag
 * `start-dev` - starts the app in its dev configuration using nodemon
 * `start-dev-no-login` - starts the app in its dev configuration using nodemon without user authentication
 
-# Other Scripts
+## Other Scripts
 * `clean` - empties the user database
 
 ## Development Recommendations
