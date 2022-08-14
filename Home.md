@@ -1,4 +1,5 @@
-# Setup
+d# Getting Starte
+## Setup
 Before getting started you'll need the following:
 * [Visual Studio Code](https://code.visualstudio.com/)
 * [MongoDB](https://www.mongodb.com/)
@@ -10,7 +11,7 @@ Using your package manager you'll also need to install:
 
 Afterward, clone the repo using `git clone https://github.com/Cat-Master-Group/KittyLitty.git` and install the node modules using your package manager's install command.
 
-# Running The Project
+## Running The Project
 Before running the project, you'll need to startup MongoDB. The project assumes that the database is being run on the same machine on port 27017.
 
 Listed below are the scripts that can be used to start the app using your package manager:
@@ -21,5 +22,5 @@ Listed below are the scripts that can be used to start the app using your packag
 # Other Scripts
 * `clean` - empties the user database
 
-# Development Recommendations
+## Development Recommendations
 Read the [Guide To Making Components](https://github.com/Cat-Master-Group/KittyLitty/wiki/Guide-to-Making-Components) and stay tuned for updates.
