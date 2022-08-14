@@ -58,7 +58,9 @@ Afterward, you will check to see if your namespace has already been stored in ap
 ```
 if (typeof globalThis.appComponents.YOUR_COMPONENT_NAME === "undefined") {
     globalThis.appComponents.YOUR_COMPONENT_NAME = {
-        
+        YOUR_FUNCTION_NAME: function YOUR_FUNCTION_NAME() {
+            //Put your function logic here
+        },
     }
 }
 ```
