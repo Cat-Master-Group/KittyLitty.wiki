@@ -70,3 +70,4 @@ Since component names will be kept unique, this will allow your defined function
         * Set guidelines for client-side component script files to prevent overlapping function/variable names
 * ## **08/14/2022**
     * Added guidelines for defining functions in client-side component script files. [See Creating A Public Javascript File](#Creating-A-Public-Javascript-File)
+    * Moved Changelog section to the bottom for better readability
