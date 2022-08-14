@@ -55,6 +55,10 @@ const YOUR_COMPONENT_NAME = {
     },
 }
 ```
+To use these functions, treat the functions as members of the namespace. Here is an example:
+```
+YOUR_COMPONENT_NAME.FUNCTION_NAME
+```
 Since component names will be kept unique, this will allow your defined functions to be accessible globally and prevent duplicated function names.
 # Changelog
 * ## **08/12/2022**
