@@ -48,11 +48,13 @@ Listeners and other scripts that need to be run when your component is loaded ca
 If functions need to be defined, they must be defined using a namespace. Here is an example of a namespace:
 ```
 //Component Namespace
-const YOUR_COMPONENT_NAME = {
-    //Helpers
-    FUNCTION_NAME: function FUNCTION_NAME() {
-        //Put your function logic here
-    },
+if(typeof YOUR_COMPONENT_NAME === 'undefined'){
+    const YOUR_COMPONENT_NAME = {
+        //Helpers
+        FUNCTION_NAME: function FUNCTION_NAME() {
+            //Put your function logic here
+        },
+    }
 }
 ```
 To use these functions, treat the functions as members of the namespace. Here is an example invoking FUNCTION_NAME:
