@@ -45,23 +45,27 @@ To handle your component's client-side logic, you'll need to create a new javasc
 
 Listeners and other scripts that need to be run when your component is loaded can be placed at the top of the file. Listeners that rely on the document will not work properly.
 
-If functions need to be defined, they must be defined using a namespace. Here is an example of a namespace:
+If functions need to be defined, they must be defined using a namespace. The namespace must be added to the global appComponents object that stores namespaces so that they can be accessed by the main page's javascript code.
+
+
+Before writing the namespace, you must check to see if appComponents has been defined using the following code placed at the top of the file:
 ```
-//Component Namespace
-if(typeof YOUR_COMPONENT_NAME === 'undefined'){
-    const YOUR_COMPONENT_NAME = {
-        //Helpers
-        FUNCTION_NAME: function FUNCTION_NAME() {
-            //Put your function logic here
-        },
+if (typeof globalThis.appComponents === "undefined") {
+    globalThis.appComponents = {};
+}
+```
+Afterward, you will check to see if your namespace has already been stored in appComponents and define it if it hasn't been stored already. Below is the format for doing this:
+```
+if (typeof globalThis.appComponents.YOUR_COMPONENT_NAME === "undefined") {
+    globalThis.appComponents.YOUR_COMPONENT_NAME = {
+        
     }
 }
 ```
-To use these functions, treat the functions as members of the namespace. Here is an example invoking FUNCTION_NAME:
+To use these functions you'll need to access them using the appComponents object like so:
 ```
-YOUR_COMPONENT_NAME.FUNCTION_NAME
+appComponents.YOUR_COMPONENT_NAME.YOUR_FUNCTION_NAME();
 ```
-Since component names will be kept unique, this will allow your defined functions to be accessible globally and prevent duplicated function names.
 # Changelog
 * ## **08/12/2022**
     * Created page
@@ -72,4 +76,5 @@ Since component names will be kept unique, this will allow your defined function
         * Set guidelines for client-side component script files to prevent overlapping function/variable names
 * ## **08/14/2022**
     * Added guidelines for defining functions in client-side component script files. [See Creating A Public Javascript File](#Creating-A-Public-Javascript-File)
+    * Components now register their namespaces to the global appComponents object
     * Moved Changelog section to the bottom for better readability
