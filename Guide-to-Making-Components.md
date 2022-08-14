@@ -55,7 +55,7 @@ const YOUR_COMPONENT_NAME = {
     },
 }
 ```
-To use these functions, treat the functions as members of the namespace. Here is an example:
+To use these functions, treat the functions as members of the namespace. Here is an example invoking FUNCTION_NAME:
 ```
 YOUR_COMPONENT_NAME.FUNCTION_NAME
 ```
