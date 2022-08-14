@@ -1,14 +1,5 @@
-# Changelog
-* ## **08/12/2022**
-    * Created page
-* ## **08/13/2022**
-    * Updated workflow for creating components:
-        * No longer need to write a script tag in component templates. [See Creating A View](#Creating-A-View)
-        * renderData now must include componentname, axios, and script properties. [See Adding A Controller Method](#Adding-A-Controller-Method)
-    * Pending items:
-        * Set guidelines for clientside component script files to prevent overlapping function/variable names
 # Introduction
-This page details the workflow for creating new components for KittyLitty. Note that this is subject to change as the framework evolves to meet our requirements. Please check the changelog for updates.
+This page details the workflow for creating new components for KittyLitty. Note that this is subject to change as the framework evolves to meet our requirements. Please check the [Changelog](#Changelog) for updates.
 # Overview
 Creating a component requires the following steps:
 * [Creating A View](#Creating-A-View)
@@ -51,3 +42,27 @@ renderData.variable = value;
 
 # Creating A Public Javascript File
 To handle your component's client-side logic, you'll need to create a new javascript file named after your component in the **/public/js/components** folder. This step is optional if your component doesn't have any client-side logic.
+
+Listeners and other scripts that need to be run when your component is loaded can be placed at the top of the file. Listeners that rely on the document will not work properly.
+
+If functions need to be defined, they must be defined using a namespace. Here is an example of a namespace:
+```
+//Component Namespace
+const YOUR_COMPONENT_NAME = {
+    //Helpers
+    FUNCTION_NAME: function FUNCTION_NAME() {
+        //Put your function logic here
+    },
+}
+```
+Since component names will be kept unique, this will allow your defined functions to be accessible globally and prevent duplicated function names.
+# Changelog
+* ## **08/12/2022**
+    * Created page
+* ## **08/13/2022**
+    * No longer need to write a script tag in component templates. [See Creating A View](#Creating-A-View)
+    * renderData now must include componentname, axios, and script properties. [See Adding A Controller Method](#Adding-A-Controller-Method)
+    * Pending items:
+        * Set guidelines for client-side component script files to prevent overlapping function/variable names
+* ## **08/14/2022**
+    * Added guidelines for defining functions in client-side component script files. [See Creating A Public Javascript File](#Creating-A-Public-Javascript-File)
