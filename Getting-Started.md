@@ -23,5 +23,3 @@ Listed below are the scripts that can be used to start the app using your packag
 
 # Development Recommendations
 Read the [Guide To Making Components](https://github.com/Cat-Master-Group/KittyLitty/wiki/Guide-to-Making-Components) and stay tuned for updates.
-
-For now, ensure that there's no overlap in function names by appending the component's name to all the functions until we develop some guidelines to avoid them.
