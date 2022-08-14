@@ -47,7 +47,7 @@ Listeners and other scripts that need to be run when your component is loaded ca
 
 While locally scoped variables and functions are fine, creating globally scoped objects requires more work to prevent overlapping names.
 ## Making Global Scoped Functions or Variables
-To define functions on a global scope, you must put them in a namespace so that there isn't any function overlap. The namespace then has to be stored in a global object called appComponents. Before the namespace is defined, you must check if appComponents is defined and initialize it like so:
+To define functions on a global scope, you must put them in a namespace so that there isn't any name overlap. The namespace then has to be stored in a global object called appComponents. Before the namespace is defined, you must check if appComponents is defined and initialize it like so:
 ```
 if (typeof globalThis.appComponents === "undefined") {
     globalThis.appComponents = {};
