@@ -66,6 +66,32 @@ To use these functions you'll need to access them using the appComponents object
 ```
 appComponents.YOUR_COMPONENT_NAME.YOUR_FUNCTION_NAME();
 ```
+## Example
+```
+if (typeof globalThis.appComponents === "undefined") {
+    globalThis.appComponents = {};
+}
+
+if (typeof globalThis.appComponents.SignIn === "undefined") {
+    globalThis.appComponents.SignIn = {
+        validate: function validate() {
+            let isValid = true;
+            isValid = this.validateEmail();
+        },
+        validateEmail: function validate() {
+            const emailInput = document.getElementById("signin-email").value;
+            if (emailInput.trim === "") {
+                emailInput.setValidity({ valueMissing: true });
+                return false;
+            }
+            if (emailInput.length < 3) {
+                emailInput.setValidity({ tooShort: true });
+                return false;
+            }
+        },
+    };
+}
+```
 # Changelog
 * ## **08/12/2022**
     * Created page
