@@ -20,7 +20,7 @@ Listed below are the scripts that can be used to start the app using your packag
 * `start-dev-no-login` - starts the app in its dev configuration using nodemon without user authentication
 
 ## Other Scripts
-* `clean` - empties the user database
+* `clean` - empties the entire database
 
 ## Development Recommendations
 Read the [Guide To Making Components](https://github.com/Cat-Master-Group/KittyLitty/wiki/Guide-to-Making-Components) and stay tuned for updates.
