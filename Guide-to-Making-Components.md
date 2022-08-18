@@ -43,7 +43,7 @@ renderData.variable = value;
 # Creating A Public Javascript File
 To handle your component's client-side logic, you'll need to create a new javascript file named after your component in the **/public/js/components** folder. This step is optional if your component doesn't have any client-side logic.
 
-Listeners and other scripts that need to be run when your component is loaded can be placed at the top of the file. Listeners that rely on the document will not work properly.
+Listeners and other scripts that need to be run when your component is loaded can be placed at the top of the file. **Listeners that rely on the document will not work properly.**
 
 While locally scoped variables and functions are fine, creating globally scoped objects requires more work to prevent overlapping names.
 ## Making Global Scoped Functions or Variables
