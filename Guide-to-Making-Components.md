@@ -68,6 +68,17 @@ To access these functions from inside the namespace you'll need to invoke them t
 appComponents.YOUR_COMPONENT_NAME.YOUR_FUNCTION_NAME();
 ```
 You may want to import your functions to local variables to abbreviate this.
+
+If you have any javascript that should be run when your component is loaded, place it in your namespace under the functino name startup like so:
+```
+if (typeof globalThis.appComponents.YOUR_COMPONENT_NAME === "undefined") {
+    globalThis.appComponents.YOUR_COMPONENT_NAME = {
+        startup: function startup() {
+            //Put your startup logic here
+        },
+    }
+}
+```
 ### Namespace Example
 ```
 if (typeof globalThis.appComponents === "undefined") {
