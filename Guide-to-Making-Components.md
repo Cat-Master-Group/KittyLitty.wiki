@@ -29,7 +29,7 @@ To render your handlebars template, you must create a new method in the **/contr
 loadYOUR_COMPONENT_NAME(req, res, next) {
     var renderData = {};
     renderData.layout = "component";//sets the layout to be used, don't worry about this one
-    renderData.ajax = req.query.ajax;//used to differentiate between axios calls and direct routes, don't worry about this one
+    renderData.ajax = req.query.ajax;//used to differentiate between ajax calls and direct routes, don't worry about this one
     renderData.componentname = "YOUR_COMPONENT_NAME";
     renderData.script = true;//if your component has client-side logic, set this flag to true, otherwise set it to false
     res.render("components/YOUR_COMPONENT_NAME", renderData);
